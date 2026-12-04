@@ -12,6 +12,13 @@ const LINKEDIN = 'https://www.linkedin.com/in/the-saadhere'
 
 const PROJECTS = [
   {
+    img: '/PixelPin.png', title: 'PixelPin', year: '2026',
+    desc: `Pin-based feedback for client websites. Clients click what they want changed on the live page, and developers get the note, a screenshot and the browser details in one list to track until it's resolved.`,
+    tags: ['Next.js', 'React', 'PostgreSQL', 'Node/Express', 'Prisma', 'Embeddable JavaScript widget'],
+    live: 'https://pixel-pin.vercel.app/',
+    github: null,
+  },
+  {
     img: '/dp.png', title: 'Fashion Stylized', year: '2026',
     desc: 'A full online store. Customers browse, check out and track orders; admins manage products, orders and users from a protected dashboard. Inventory updates on every purchase, and order emails go out through Resend.',
     tags: ['Next.js', 'TypeScript', 'MongoDB', 'NextAuth', 'Zustand', 'Resend', 'Zod'],
@@ -175,7 +182,9 @@ export default function Home() {
                     <p className="text-[13px] text-zinc-500 mb-5">{p.tags.join(', ')}</p>
                     <div className="flex gap-5 text-[14px] font-semibold">
                       <a href={p.live} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 no-underline text-[#3B82F6] hover:underline underline-offset-4 ${focus}`}>Visit site <Arrow /></a>
-                      <a href={p.github} target="_blank" rel="noopener noreferrer" className={`no-underline text-zinc-600 hover:text-zinc-950 hover:underline underline-offset-4 ${focus}`}>Source code</a>
+                      {p.github && (
+                        <a href={p.github} target="_blank" rel="noopener noreferrer" className={`no-underline text-zinc-600 hover:text-zinc-950 hover:underline underline-offset-4 ${focus}`}>Source code</a>
+                      )}
                     </div>
                   </div>
                 </article>
