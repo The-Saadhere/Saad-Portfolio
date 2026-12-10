@@ -1,0 +1,64 @@
+---
+title: "Why I built PixelPin"
+description: "How a pin-based feedback widget works, and what broke along the way."
+date: "2026-12-10"
+draft: false
+---
+
+Website feedback from clients usually looks like this: a blurry WhatsApp screenshot with a red circle drawn in Paint, or an email thread that is 47 replies deep. The developer then spends half an hour working out which element the client meant, and half the time fixes the wrong thing.
+
+I built **PixelPin** to fix that. A client clicks directly on the live website, leaves a comment on the exact element, and the developer gets a clean issue in a dashboard. The issue includes a screenshot, the click position, the browser and the viewport.
+
+**Live:** [pixel-pin.vercel.app](https://pixel-pin.vercel.app/)
+
+## How it works
+
+There are three separate packages:
+
+- **`widget/`** is the embeddable script, written in vanilla TypeScript and bundled with Vite.
+- **`client/`** is the Next.js dashboard, landing page and review-link page.
+- **`server/`** is an Express REST API with Prisma and PostgreSQL.
+
+The flow looks like this:
+
+1. The developer creates a project and gets a unique review slug.
+2. They paste one script tag before `</body>` on the site under review.
+3. They send the client a review link. No account is needed.
+4. The client opens the link, clicks any element and types a title and description.
+5. The issue appears in the developer's dashboard with a screenshot, a pin drawn on it and the page details.
+
+The developer can move each issue through Open, In Progress and Resolved, and leave internal comments on it.
+
+## The interesting parts
+
+### The widget has to be invisible
+
+The widget runs on someone else's website, so it must never break the site and normal visitors must never see it. It stays hidden unless the page is opened with `?pixelpin=review`, which the review link adds automatically. It remembers that for the browser session.
+
+I used **Shadow DOM** so the host site's CSS can't break the widget and the widget can't leak styles into the site. If the API is unreachable, the widget fails silently and the site carries on as normal. The final bundle is about 7 KB gzipped.
+
+### Screenshots are the hardest part
+
+I capture the screenshot in the browser with `html2canvas-pro`. The library is only loaded when feedback mode starts, so it doesn't slow down the host page.
+
+Client-side screenshots are never perfect. Some canvas, video and cross-origin content renders blank. So a failed or slow capture (I time out at 8 seconds) never blocks the feedback. The issue is submitted without the image instead. A feedback tool that loses feedback is worse than one with an imperfect screenshot.
+
+### The review link
+
+The review link doesn't proxy the site. It checks the slug with the API and then redirects the client to the project's real URL with `?pixelpin=review` added.
+
+This is why PixelPin works on staging sites and behind a login, where proxy-based tools can't reach. The trade-off is that the site must already have the script installed. I documented that clearly rather than hiding it.
+
+### Auth
+
+Sign-in uses a short-lived JWT access token held in memory. A long-lived HttpOnly refresh token cookie restores the session when the page loads. Google sign-in is live. Email signup with OTP verification, password reset and refresh-token sessions is built, but I switched it off until I can verify a domain for sending email.
+
+Every authenticated query filters by owner, so another developer's data returns a 404.
+
+## What broke along the way
+
+**Cross-site cookies.** My dashboard and API were on different domains. Safari and Firefox block that kind of refresh cookie, so users would have been signed out on every reload. I fixed the session problem before opening the beta.
+
+**Free-tier cold starts.** The free API host sleeps when idle, so the first request after a quiet spell was slow enough to look broken. I added an uptime monitor on `/api/health` to keep it awake.
+
+**Screenshots in the database.** For V1 I store screenshots as base64 in PostgreSQL. It's the simplest option, but it will grow the database quickly. Moving them to object storage like Cloudflare R2 is first on

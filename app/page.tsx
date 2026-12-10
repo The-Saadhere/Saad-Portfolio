@@ -48,6 +48,14 @@ const PROJECTS = [
   },
 ]
 
+const NAV = [
+  { label: 'projects', href: '#projects' },
+  { label: 'services', href: '#services' },
+  { label: 'about', href: '#about' },
+  { label: 'blog', href: '/blog' },
+  { label: 'contact', href: '#contact' },
+]
+
 const SERVICES = [
   ['Online stores', 'Products, cart, checkout, order tracking, and an admin dashboard to run it all.'],
   ['Web apps and dashboards', 'Custom apps with real data, user roles and permissions, and interfaces that work on a phone.'],
@@ -114,11 +122,13 @@ export default function Home() {
           <a href="#top" className={`font-display font-bold text-[20px] no-underline text-zinc-950 ${focus}`}>
             Saad Kamal<span className="text-[#3B82F6]">.</span>
           </a>
-          <ul className="hidden md:flex items-center gap-8 m-0 p-0 list-none text-[14px]">
-            {['projects', 'services', 'about', 'contact'].map(id => (
-              <li key={id}><a href={`#${id}`} className={`capitalize no-underline text-zinc-500 hover:text-zinc-950 ${focus}`}>{id}</a></li>
-            ))}
-          </ul>
+       <ul className="hidden md:flex items-center gap-8 m-0 p-0 list-none text-[14px]">
+  {NAV.map(({ label, href }) => (
+    <li key={label}>
+      <a href={href} className={`capitalize no-underline text-zinc-500 hover:text-zinc-950 ${focus}`}>{label}</a>
+    </li>
+  ))}
+</ul>
           <a href="#contact" className={`hidden md:inline-block text-[14px] font-semibold px-5 py-2.5 rounded-lg no-underline bg-[#3B82F6] text-white hover:brightness-110 ${focus}`}>
             Hire me
           </a>
