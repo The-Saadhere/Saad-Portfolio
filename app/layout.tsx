@@ -47,22 +47,30 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    title: "Saad Kamal Shaikh | Full Stack Developer",
-    description:
-      "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
-    siteName: "Saad Kamal Shaikh Portfolio",
-    locale: "en_US",
-    // image comes automatically from app/opengraph-image.tsx
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Saad Kamal Shaikh | Full Stack Developer",
-    description:
-      "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
-  },
+openGraph: {
+  type: "website",
+  url: siteUrl,
+  title: "Saad Kamal Shaikh | Full Stack Developer",
+  description:
+    "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
+  siteName: "Saad Kamal Shaikh Portfolio",
+  locale: "en_US",
+  images: [
+    {
+      url: "/open-graph.png",
+      width: 1200,
+      height: 630,
+      alt: "Saad Kamal Shaikh - Full Stack Developer",
+    },
+  ],
+},
+twitter: {
+  card: "summary_large_image",
+  title: "Saad Kamal Shaikh | Full Stack Developer",
+  description:
+    "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
+  images: ["/open-graph.png"],
+},
   // After Search Console gives you the code, uncomment and paste it:
   verification: { google: "-tRjrFAT8T2NPSLZ_U6kOfaYn1zL6Zw6nps1YQrSY_c" },
   // Remove this block if you use app/favicon.ico instead:
