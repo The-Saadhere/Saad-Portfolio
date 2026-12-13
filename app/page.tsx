@@ -58,9 +58,9 @@ const NAV = [
 
 const SERVICES = [
   ['Online stores', 'Products, cart, checkout, order tracking, and an admin dashboard to run it all.'],
-  ['Web apps and dashboards', 'Custom apps with real data, user roles and permissions, and interfaces that work on a phone.'],
+  ['Web apps and dashboards', 'Custom apps with a real database behind them, user roles and permissions, and layouts that work on a phone.'],
   ['APIs and backends', 'MongoDB schemas, validated endpoints, sensible error handling, and email sending.'],
-  ['SaaS products', 'Multi-user tools with accounts and per-user usage tracking, built to launch quickly.'],
+  ['Software as a service', 'Tools meant for many customers, not one company: accounts, per-user usage tracking and an admin view.'],
 ]
 
 const STACK = [
@@ -154,9 +154,8 @@ export default function Home() {
                 Saad Kamal
               </h1>
               <p className="rise rise-3 text-[17px] leading-[1.7] text-zinc-600 max-w-[480px] mb-8">
-                I would rather spend an extra day on the login flow than ship something that
-                breaks the first time two people sign in at once. Four of my projects are live
-                and used by real people, not just running on localhost.
+                Four of my projects are live and used by real people: PixelPin, Fashion
+                Stylized, Vido and MiniLink.
               </p>
               <div className="rise rise-3 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href="#projects" className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg text-[14px] font-semibold no-underline bg-zinc-950 text-white hover:bg-zinc-800 ${focus}`}>
@@ -229,8 +228,8 @@ export default function Home() {
               <p className="text-[16px] leading-[1.8] text-white/65 mb-5 max-w-[56ch]">
                 I am based in Karachi and taught myself most of this by breaking things in
                 production: my own projects, on my own time. That is probably why I care more
-                about the unglamorous parts (auth, validation, error states) than the parts
-                that look good in a screenshot.
+                about auth, validation and error states than about parts that look good in a
+                screenshot.
               </p>
               <p className="text-[16px] leading-[1.8] text-white/65 mb-8 max-w-[56ch]">
                 I own every layer, so when something breaks at 2am I am the one who gets the
