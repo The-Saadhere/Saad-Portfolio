@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Saad Kamal Shaikh | Full Stack Developer",
     description:
-      "Online stores, web apps and SaaS products built end to end with Next.js, TypeScript and MongoDB.",
+      "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
     siteName: "Saad Kamal Shaikh Portfolio",
     locale: "en_US",
     // image comes automatically from app/opengraph-image.tsx
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saad Kamal Shaikh | Full Stack Developer",
     description:
-      "Online stores, web apps and SaaS products built end to end with Next.js, TypeScript and MongoDB.",
+      "Online stores, web apps and multi-user tools built with Next.js, TypeScript and MongoDB.",
   },
   // After Search Console gives you the code, uncomment and paste it:
   verification: { google: "-tRjrFAT8T2NPSLZ_U6kOfaYn1zL6Zw6nps1YQrSY_c" },

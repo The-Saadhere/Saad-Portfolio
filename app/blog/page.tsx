@@ -26,7 +26,7 @@ export default function BlogIndex() {
         </h1>
         <p className="text-[17px] leading-[1.7] text-zinc-600 max-w-[520px] mb-14 md:mb-20">
           What I build and what broke along the way: online stores, SaaS tools, and the
-          unglamorous parts like auth and validation.
+          parts nobody sees, like auth and validation.
         </p>
 
         {posts.length === 0 ? (

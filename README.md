@@ -2,28 +2,29 @@
 
 # Personal Portfolio Website
 
-This is my personal developer portfolio built with **Next.js**. It showcases my skills, projects, and experience as a **Full Stack Developer**. The goal of this portfolio is to create a clean, modern, and responsive website that represents my work and makes it easy for clients and collaborators to connect with me.
+My developer portfolio, built with **Next.js**. It lists my projects, the services I offer for freelance work, and links to get in touch.
 
-## 🚀 Features
+## Features
 
-- Modern and clean UI
-- Fully responsive design
-- Built with Next.js and React
-- Smooth user experience
-- Sections for About, Skills, Projects, and Contact
-- Optimized performance
+- Next.js and React
+- Tailwind CSS styling
+- About, Projects, Services and Contact sections
+- Blog with MDX posts
+- Contact form that emails through an API route
+- SEO metadata, Open Graph image and sitemap
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - Next.js
 - React.js
 - Tailwind CSS
-- JavaScript
+- TypeScript
+- MongoDB / PostgreSQL (per project)
 
-## 📌 Purpose
+## Purpose
 
-This portfolio represents my journey as a developer and highlights my passion for building scalable and user-friendly web applications.
+A place to show the work I have actually shipped and to make it easy for clients to reach me.
 
-## 📬 Contact
+## Contact
 
-If you'd like to collaborate or work together, feel free to connect with me.
+If you want to work together, use the contact form on the site or reach out on LinkedIn.
