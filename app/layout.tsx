@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -118,7 +119,11 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <script src="https://pixel-pin.vercel.app/widget.js" data-project="MdSoorxzgZ" data-api="https://pixelpin.onrender.com/api" async></script>
         <Analytics />
+        <GoogleAnalytics
+        gaId={process.env.NEXT_PUBLIC_GA_ID!}
+      />
         {children}
       </body>
     </html>
