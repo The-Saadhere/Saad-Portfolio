@@ -12,10 +12,10 @@ const LINKEDIN = 'https://www.linkedin.com/in/the-saadhere'
 
 const PROJECTS = [
   {
-    img: '/PixelPin.png', title: 'PixelPin', year: '2026',
+    img: '/PixelPin.png', title: 'PinOnPixel', year: '2026',
     desc: `Pin-based feedback for client websites. Clients click what they want changed on the live page, and developers get the note, a screenshot and the browser details in one list to track until it's resolved.`,
     tags: ['Next.js', 'React', 'PostgreSQL', 'Node/Express', 'Prisma', 'Embeddable JavaScript widget'],
-    live: 'https://pixel-pin.vercel.app/',
+    live: 'https://pinonpixel.com/',
     github: null,
   },
   {
@@ -154,7 +154,7 @@ export default function Home() {
                 Saad Kamal
               </h1>
               <p className="rise rise-3 text-[17px] leading-[1.7] text-zinc-600 max-w-[480px] mb-8">
-                Four of my projects are live and used by real people: PixelPin, Fashion
+                Four of my projects are live and used by real people: PinOnPixel, Fashion
                 Stylized, Vido and MiniLink.
               </p>
               <div className="rise rise-3 flex flex-wrap items-center gap-x-6 gap-y-3">
