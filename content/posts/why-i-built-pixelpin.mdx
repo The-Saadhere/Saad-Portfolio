@@ -1,5 +1,5 @@
 ---
-title: "Why I built PixelPin"
+title: "Why I built PinOnPixel"
 description: "How a pin-based feedback widget works, and what broke along the way."
 date: "2026-12-10"
 draft: false
@@ -7,9 +7,9 @@ draft: false
 
 Website feedback from clients usually looks like this: a blurry WhatsApp screenshot with a red circle drawn in Paint, or an email thread that is 47 replies deep. The developer then spends half an hour working out which element the client meant, and half the time fixes the wrong thing.
 
-I built **PixelPin** to fix that. A client clicks directly on the live website, leaves a comment on the exact element, and the developer gets a clean issue in a dashboard. The issue includes a screenshot, the click position, the browser and the viewport.
+I built **PinOnPixel** to fix that. A client clicks directly on the live website, leaves a comment on the exact element, and the developer gets a clean issue in a dashboard. The issue includes a screenshot, the click position, the browser and the viewport.
 
-**Live:** [pixel-pin.vercel.app](https://pixel-pin.vercel.app/)
+**Live:** [pinonpixel.com](https://pinonpixel.com/)
 
 ## How it works
 
@@ -33,7 +33,7 @@ The developer can move each issue through Open, In Progress and Resolved, and le
 
 ### The widget has to be invisible
 
-The widget runs on someone else's website, so it must never break the site and normal visitors must never see it. It stays hidden unless the page is opened with `?pixelpin=review`, which the review link adds automatically. It remembers that for the browser session.
+The widget runs on someone else's website, so it must never break the site and normal visitors must never see it. It stays hidden unless the page is opened with `?pinonpixel=review`, which the review link adds automatically. It remembers that for the browser session.
 
 I used **Shadow DOM** so the host site's CSS can't break the widget and the widget can't leak styles into the site. If the API is unreachable, the widget fails silently and the site carries on as normal. The final bundle is about 7 KB gzipped.
 
@@ -45,9 +45,9 @@ Client-side screenshots are never perfect. Some canvas, video and cross-origin c
 
 ### The review link
 
-The review link doesn't proxy the site. It checks the slug with the API and then redirects the client to the project's real URL with `?pixelpin=review` added.
+The review link doesn't proxy the site. It checks the slug with the API and then redirects the client to the project's real URL with `?pinonpixel=review` added.
 
-This is why PixelPin works on staging sites and behind a login, where proxy-based tools can't reach. The trade-off is that the site must already have the script installed. I documented that clearly rather than hiding it.
+This is why PinOnPixel works on staging sites and behind a login, where proxy-based tools can't reach. The trade-off is that the site must already have the script installed. I documented that clearly rather than hiding it.
 
 ### Auth
 
